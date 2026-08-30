@@ -1,0 +1,5 @@
+torch>=2.3
+# torch's tensor<->numpy conversions warn loudly and degrade without this.
+numpy
+# torchrun's elastic rendezvous imports this directly on Python < 3.10.
+importlib_metadata; python_version < "3.10"

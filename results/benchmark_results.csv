@@ -1,0 +1,13 @@
+run_name,strategy,world_size,status,device,backend,omp_num_threads,model_size,params_total_m,shards_data,batch_size_per_rank,global_batch_size,samples_processed,wall_time_s,throughput_samples_per_s,speedup_vs_single,scaling_efficiency_pct,average_loss,param_mb_local_max_rank,optimizer_state_mb_local_max_rank,state_mb_local,state_vs_ddp_pct,peak_rss_mb_max_rank,peak_memory_mb_max_rank,return_code,error
+single_ws1,single,1,success,cpu,none,2,large,12.6648,True,128,128,8192,1.817755,4506.657,1.0,100.0,0.548834,48.313,96.625,144.938,,685.953,0.0,,
+dp_ws1,dp,1,skipped,,,,,,,,,,,,,,,,,,,,,,"DataParallel needs >=2 CUDA devices, found 0. On CPU it builds but device_ids is empty, so it would silently parallelize nothing."
+ddp_ws2,ddp,2,success,cpu,gloo,2,large,12.6648,True,64,128,8192,2.733175,2997.247,0.6651,33.25,0.948651,48.313,96.625,144.938,100.0,824.359,0.0,,
+zero1_ws2,zero1,2,success,cpu,gloo,2,large,12.6648,True,64,128,8192,2.479052,3304.489,0.7332,36.66,0.948651,48.313,48.5,96.813,66.8,798.391,0.0,,
+fsdp_ws2,fsdp,2,success,cpu,gloo,2,large,12.6648,True,64,128,8192,5.515079,1485.382,0.3296,16.48,0.886654,24.157,48.315,72.472,50.0,581.609,0.0,,
+tp_ws2,tp,2,success,cpu,gloo,2,large,12.6648,False,128,128,8192,2.205702,3714.01,0.8241,41.21,0.550054,24.289,48.578,72.867,50.27,474.031,0.0,,
+pp_ws2,pp,2,success,cpu,gloo,2,large,12.6648,False,128,128,8192,2.264526,3617.534,0.8027,40.14,0.548589,24.281,48.563,72.844,50.26,582.578,0.0,,
+ddp_ws4,ddp,4,success,cpu,gloo,2,large,12.6648,True,32,128,8192,3.828867,2139.536,0.4748,11.87,0.94769,48.313,96.625,144.938,100.0,732.828,0.0,,
+zero1_ws4,zero1,4,success,cpu,gloo,2,large,12.6648,True,32,128,8192,3.440167,2381.28,0.5284,13.21,0.94769,48.313,24.5,72.813,50.24,744.094,0.0,,
+fsdp_ws4,fsdp,4,success,cpu,gloo,2,large,12.6648,True,32,128,8192,9.151655,895.139,0.1986,4.97,0.936428,12.08,24.159,36.239,25.0,547.047,0.0,,
+tp_ws4,tp,4,success,cpu,gloo,2,large,12.6648,False,128,128,8192,2.679077,3057.77,0.6785,16.96,0.548237,12.277,24.555,36.832,25.41,381.312,0.0,,
+pp_ws4,pp,4,success,cpu,gloo,2,large,12.6648,False,128,128,8192,2.502459,3273.58,0.7264,18.16,0.549536,16.02,32.039,48.059,33.16,471.875,0.0,,
